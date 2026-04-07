@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secure Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient background -->
+  <div class="bg-ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-container">
+
+    <div id="auth" class="card auth-card">
+      <div class="vault-brand">
+        <div class="vault-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="10" width="36" height="30" rx="4" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="24" cy="25" r="5" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M24 20V16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M24 34V30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M29 25H33" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M15 25H19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="18" y="6" width="12" height="6" rx="2" stroke="currentColor" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <h1 class="logo">Secure Vault</h1>
+        <p class="tagline">Your encrypted note sanctuary</p>
+      </div>
+
+      <div class="input-group">
+        <div class="field-wrap">
+          <span class="field-icon">⌘</span>
+          <input id="username" placeholder="Username" autocomplete="off">
+        </div>
+        <div class="field-wrap">
+          <span class="field-icon">◈</span>
+          <input id="password" type="password" placeholder="Password">
+          <button class="toggle-pw" type="button" tabindex="-1">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="loginBtn" class="btn-primary">
+          <span class="btn-text">Login</span>
+          <span class="btn-shimmer"></span>
+        </button>
+        <div class="btn-row">
+          <button id="signupBtn" class="secondary">Create Account</button>
+          <button id="forgotBtn" class="secondary">Forgot?</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="forgotPanel" class="card hidden">
+      <div class="panel-header">
+        <div class="panel-icon">⟳</div>
+        <h2>Recover Account</h2>
+      </div>
+      <div class="field-wrap">
+        <span class="field-icon">⌘</span>
+        <input id="fpUsername" placeholder="Username">
+      </div>
+      <div class="field-wrap">
+        <span class="field-icon">⬡</span>
+        <input id="fpRecovery" placeholder="Recovery phrase">
+      </div>
+      <div class="field-wrap">
+        <span class="field-icon">◈</span>
+        <input id="fpNewPassword" type="password" placeholder="New password">
+      </div>
+      <button id="recoverBtn" class="btn-primary">
+        <span class="btn-text">Reset Password</span>
+        <span class="btn-shimmer"></span>
+      </button>
+      <button id="cancelRecover" class="secondary">Cancel</button>
+    </div>
+
+    <div id="recoveryPanel" class="card hidden recovery-panel">
+      <div class="recovery-icon">🔑</div>
+      <h2>Save Your Recovery Phrase</h2>
+      <p class="recovery-warning">Store this somewhere safe — it cannot be shown again.</p>
+      <p id="recoveryDisplay" class="recovery-box"></p>
+      <button id="ackRecoveryBtn" class="btn-primary">
+        <span class="btn-text">I've saved it securely</span>
+        <span class="btn-shimmer"></span>
+      </button>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <div class="topbar">
+        <div class="topbar-brand">
+          <span class="topbar-icon">🔐</span>
+          <h2 id="vaultTitle">Your Vault</h2>
+        </div>
+        <button id="logoutBtn" class="logout-btn">
+          <span>Logout</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="note-create card">
+        <div class="note-create-header">
+          <span class="create-label">＋ New Note</span>
+        </div>
+        <input id="noteTitle" placeholder="Note title...">
+        <textarea id="noteContent" placeholder="Start writing..."></textarea>
+        <button id="createNoteBtn" class="btn-primary">
+          <span class="btn-text">Save Note</span>
+          <span class="btn-shimmer"></span>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <input id="searchInput" placeholder="Search your vault...">
+      </div>
+
+      <div id="notesList" class="notes"></div>
+    </div>
+
+    <div id="viewer" class="hidden card viewer-card">
+      <div class="viewer-header">
+        <h3 id="viewTitle" contenteditable="true"></h3>
+        <div class="viewer-actions">
+          <button id="updateBtn" class="action-btn update-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            Update
+          </button>
+          <button id="deleteBtn" class="action-btn danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6M14 11v6"/>
+            </svg>
+            Delete
+          </button>
+          <button id="closeViewer" class="action-btn close-btn">✕</button>
+        </div>
+      </div>
+      <textarea id="viewContent"></textarea>
+    </div>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="core.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // Password visibility toggle
+    document.querySelector('.toggle-pw')?.addEventListener('click', () => {
+      const pw = document.getElementById('password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    });
+
+    // Subtle orb mouse tracking
+    document.addEventListener('mousemove', (e) => {
+      const orb = document.querySelector('.orb-1');
+      if (!orb) return;
+      const x = (e.clientX / window.innerWidth) * 100;
+      const y = (e.clientY / window.innerHeight) * 100;
+      orb.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
+    });
+  </script>
+</body>
+</html>
